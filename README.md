@@ -99,7 +99,7 @@ Check [health](http://127.0.0.1:8000/health) for both databases. Open the [dashb
 
 1. Choose **Call Simulator → Offline mock** and select an unused visit such as Nitin Roy (C4). Press **1**, then enter `washer leaks | Rose Park | 11:00-13:00`.
 2. Inspect Agent Logs and Technician Schedule. A fresh matching reservation becomes confirmed. Use **Guided demo** on unused visits to exercise the eight assignment cases.
-3. For speech, open [Voice Studio](http://127.0.0.1:8000/voice) with a different open appointment, choose a language, press Start Call and allow microphone access. Wait for Listening. Use fictional details only. [Voice guide](docs/browser-voice.md) · [Presentation guide](docs/presentation.md)
+3. For speech, open [Voice Studio](http://127.0.0.1:8000/voice) with a different open appointment, choose a language, press Start Call and allow microphone access. Wait for **Listening** after the appliance and time announcement. Say or press **1** to confirm and provide details, **2** to cancel or **3** to reschedule. Studio prefers a fresh visit. **Resume Call** continues a saved conversation from its current step. Use fictional details only. [Voice guide](docs/browser-voice.md) · [Presentation guide](docs/presentation.md)
 4. For the separate CLI dataset, run `.\.venv\Scripts\python.exe -m app.simulate C1 --offline`. A blank reply simulates no answer. Use `/exit` to stop.
 
 ![Hands-free browser simulation with keypad and transcript](docs/screenshots/voice1440.png)
@@ -127,7 +127,7 @@ node --test tests/detector.test.mjs
 node tests/browser-call.mjs
 ~~~
 
-The default Python suite skips eight external checks. **The single Phase 7.5 opt-in run passed 235 tests, with zero failures and zero skips.** See [results and private trace access](docs/results.md) for the exact distinction between live and simulated checks.
+The default Python suite skips eight external checks. **The 29 December 2026 run passed all 253 Python tests with both external test options enabled, zero failures and zero skips. Three detector tests and the synthetic Chrome workflow passed separately.** See [results and private trace access](docs/results.md) for the exact distinction between live and simulated checks.
 
 |Mandatory input|Observed response|Result|
 |---|---|---|

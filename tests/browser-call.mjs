@@ -60,7 +60,9 @@ try {
       return dest.stream;
     };
     window.fetch=async(url,init={})=>{
-      if (url==="/visits") return Response.json([{id:"mock",customer_id:"C1",stage:"calling",
+      if (url==="/visits") return Response.json([
+        {id:"partial",customer_id:"C2",stage:"confirm",name:"Test",appliance:"washer"},
+        {id:"mock",customer_id:"C1",stage:"calling",
         name:"Mira Rao",appliance:"fridge",slot:"09:00-11:00"}]);
       if (url.includes("/start?")) return Response.json({reply:"AI demo",stage:"calling",demo_version:"test-version"});
       if (url.startsWith("/speech/synthesize")) {
@@ -128,8 +130,15 @@ try {
       check(document.querySelector("#wave i:last-child").style.height !== "", "mic level");
       t.gain.gain.value=0;
     }
+    const visit=document.getElementById("visit");
+    check(visit.value==="mock","fresh appointment preferred");
+    visit.value="partial";
+    visit.dispatchEvent(new Event("change"));
+    check(document.getElementById("start").textContent==="Resume Call","explicit resume");
+    visit.value="mock";
+    visit.dispatchEvent(new Event("change"));
     await start();
-    check(t.track.enabled && t.tts===1,"greeting");
+    check(t.track.enabled && t.tts===1 && !t.turns.length,"greeting waits for input");
     click("mute");
     check(!t.track.enabled && modeIs("muted"),"mute");
     click("mute");

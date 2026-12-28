@@ -65,6 +65,8 @@ function bubble(who, text) {
   if (who === "You") $("count").textContent = ++turns + (turns === 1 ? " turn" : " turns");
 }
 function appointment(v) {
+  $("start").textContent = v && !terminal(v.stage) && v.stage !== "calling"
+    ? "Resume Call" : "Start Call";
   $("appointment").textContent = v ? [v.name,v.appliance,v.service_date,
     v.slot ? v.slot+" IST" : "Released",v.technician_id].filter(Boolean).join("   ·   ") : "No appointment selected";
 }
@@ -126,13 +128,14 @@ async function load(keep=false) {
     $("visit").replaceChildren();
     for (const v of visits) {
       const option = new Option(v.customer_id+" · "+v.name+" · "+v.appliance+" · "+(v.slot||"Released")+
-        (terminal(v.stage) ? " · "+v.stage : ""),v.id);
+        (terminal(v.stage) ? " · "+v.stage : v.stage === "calling" ? "" : " · In progress"),v.id);
       option.disabled = v.do_not_call || terminal(v.stage);
       $("visit").add(option);
     }
     const available = [...$("visit").options].filter(o => !o.disabled);
     // Keep the transcript attached to its original customer after a terminal turn.
-    $("visit").value = keep && visits.some(v=>v.id===prev) ? prev : available[0]?.value || "";
+    const fresh = visits.find(v => v.stage === "calling" && !v.do_not_call);
+    $("visit").value = keep && visits.some(v=>v.id===prev) ? prev : fresh?.id || available[0]?.value || "";
     if (!keep) clear();
     else appointment(visits.find(v=>v.id===prev));
     if (!available.length) notice("No open visits. Create a fresh demo in the dashboard and reload.");
@@ -191,6 +194,10 @@ class Call {
       if (!this.live) return;
       message = "Could not start this visit. Check the dashboard and choose an open appointment.";
       const first = await this.api("start",{});
+      if (first.stage !== visits.find(v => v.id === this.id)?.stage) {
+        this.end("Visit changed. Check the updated appointment before continuing.");
+        return;
+      }
       if (!this.live) return;
       this.version = first.demo_version;
       this.stage = first.stage;

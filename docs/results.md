@@ -1,4 +1,4 @@
-# Final verification · 28 December 2026
+# Final verification · 29 December 2026
 
 [Sanitized counts from the final pytest XML](python-results.json) · [Detailed case evidence](end-to-end-testing.md)
 
@@ -6,12 +6,13 @@
 
 |Run|Passed|Failed|Skipped|Evidence|
 |---|---:|---:|---:|---|
+|Voice Studio greeting regression, full Python suite|253|0|0|126.66 seconds, one warning. Both live opt-ins enabled.|
 |Phase 7.5 full Python suite|235|0|0|90.98 seconds, one warning. Both live opt-ins enabled once.|
 |Phase 7.4 local Python baseline|227|0|8|74.63 seconds, one warning. External tests disabled.|
 |Node detector|3|0|0|Generated frames, onset, silence, bounded capture|
 |Headless Chrome|1|0|0|Synthetic input and mocked service responses|
 
-The Python rows are separate executions of the same suite. The current full run includes eight opt-in checks. The Phase 7.2 quota error described in the [detailed matrix](end-to-end-testing.md) was historical. A small Groq availability check returned HTTP 200 before the single complete rerun.
+The latest run adds 18 menu cases to the previous suite. These cover three choices, two input methods (transcript or digit) and three language modes. Hinglish uses Hindi playback. The API tests check that starting creates no turn, cancellation closes the visit, and confirmation and rescheduling resume from the saved stage before completing with offline repair details. Chrome checks fresh selection, the resume label and waiting for input. Physical microphone testing of this change is pending. The current full run includes eight opt-in checks. The Phase 7.2 quota error described in the [detailed matrix](end-to-end-testing.md) was historical. Both Groq and LangSmith tests passed in the latest run.
 
 - **Local automation** used isolated PostgreSQL schemas and MongoDB fixtures for workflow tests, including rollback, duplicate and concurrent bookings, waiting-list eligibility, synchronization and retry. The setup tests also check the dedicated CLI database. All 13 [security tests](../tests/test_security.py) passed. The default suite skips the eight external checks.
 - **Controlled doubles** verified English, Hindi and Hinglish conversation state, malformed structured output, catalogue responses in both languages, unsupported warranties, fabricated prices and failure paths. Telephony tests used locally generated requests and mocked dialing. The browser simulation exercised actual browser controls with synthetic microphone frames and mocked network calls.

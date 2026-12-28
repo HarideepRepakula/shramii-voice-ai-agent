@@ -63,6 +63,47 @@ def test_voice_booking(browser,lang):
     assert len(browser.get("/logs").json()) == 2
 
 
+@pytest.mark.parametrize("language,words", [
+    ("en", ("One.", "Two.", "Three.")),
+    ("hi", ("एक।", "दो।", "तीन।")),
+    ("mixed", ("Ek.", "Cancel.", "Teen.")),
+])
+@pytest.mark.parametrize("digit", [1, 2, 3])
+@pytest.mark.parametrize("keypad", [False, True])
+def test_voice_menu_routes(browser, language, words, digit, keypad):
+    # Voice Studio uses Hindi playback for mixed-language recognition.
+    lang = "en" if language == "en" else "hi"
+    base = f"/calls/{tomorrow()}-C1/"
+    suffix = "?voice_language=" + lang
+    first = browser.post(base + "start" + suffix).json()
+    assert first["stage"] == "calling"
+    expected = (("fridge", "9 to 11", "Press or say", "1 to confirm", "2 to cancel", "3 to reschedule")
+                if lang == "en" else ("फ्रिज", "नौ से ग्यारह", "एक", "दो", "तीन", "दबाएँ या बोलें"))
+    assert all(word in first["reply"] for word in expected)
+    assert "landmark" not in first["reply"] and "निशानी" not in first["reply"]
+    assert not browser.get("/logs").json()
+
+    def submit(text, stage):
+        response = browser.post(base + "turns" + suffix, json=dict(
+            event_id=str(uuid4()), text=text, mode="offline", expected_stage=stage,
+            demo_version=first["demo_version"]))
+        assert response.status_code == 200
+        return response.json()
+
+    result = submit(str(digit) if keypad else words[digit - 1], "calling")
+    assert result["stage"] == ("confirm", "cancelled", "reschedule")[digit - 1]
+    if digit == 2:
+        assert browser.post(base + "start" + suffix).status_code == 409
+        return
+    resumed = browser.post(base + "start" + suffix).json()
+    assert resumed["stage"] == result["stage"]
+    assert ("landmark" if lang == "en" else "निशानी") in resumed["reply"]
+    slot = "09:00-11:00" if digit == 1 else "16:00-18:00"
+    details = f"Fridge warm | Rose Park | {slot}"
+    final = submit(details, resumed["stage"])
+    assert final["action"] == ("confirmed" if digit == 1 else "rescheduled")
+
+
 def test_browser_no_answer(browser):
     path = f"/calls/{tomorrow()}-C1/"
     r = browser.post(path+"turns?voice_language=hi",json=dict(event_id=str(uuid4()),text=""))

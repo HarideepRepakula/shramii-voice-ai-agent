@@ -26,7 +26,7 @@ Reviewed all three pages of the supplied AI/ML Intern Assignment. The original P
 |Include ten Hindi or English input-to-JSON examples|Pass|[JSONL](../data/examples.jsonl)|test_details.py, test_setup.py|Five per language. Labels only, no training.|
 |Code repository with README and setup|Prepared locally|[README](../README.md), requirements.txt, .env.example|Pinned versions and local services checked|Extract ZIP and use Windows instructions. No remote publication.|
 |Flow diagram and integration design page|Complete|[Mermaid diagrams](flow.md), [PDF](integration.pdf)|Compared against compiled graph definition and database services|Use a Mermaid-compatible viewer and PDF reader.|
-|Results and sample data in submission|Complete|[Report](results.md), [examples](../data/examples.jsonl)|235 Python checks passed in the final run|Show case matrix, JSONL and private evidence.|
+|Results and sample data in submission|Complete|[Report](results.md), [examples](../data/examples.jsonl)|253 Python checks passed in the final run|Show case matrix, JSONL and private evidence.|
 |Three-minute demonstration video|Recording pending|[180-second script](demo.md)|Offline sequence rehearsed in isolated fixtures|Owner must record and submit the actual video.|
 |Explain the system during a 20-minute technical review|Preparation provided|[Flow](flow.md), [database walkthrough](database.md)|Interview prompts below|Personal oral defence remains the candidate’s responsibility.|
 

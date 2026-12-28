@@ -25,7 +25,20 @@ def install(app):
         })
 
 
-def greeting(stage, prompt, lang):
+def greeting(visit, prompt, lang):
+    stage = visit["stage"]
+    if stage == "calling":
+        appliance = visit["appliance"]
+        en, hi = HOURS.get(visit["slot"], ("", ""))
+        if lang == "hi":
+            device = {"washer": "वॉशिंग मशीन", "fridge": "फ्रिज", "AC": "एसी",
+                      "microwave": "माइक्रोवेव"}.get(appliance, "उपकरण")
+            return ("नमस्ते। मैं श्रमी की ए आई सहायक हूँ। यह डेमो है। केवल काल्पनिक जानकारी दें। "
+                    f"आपके {device} की सर्विस के लिए कल {hi} की बुकिंग है। "
+                    "पुष्टि के लिए एक, रद्द करने के लिए दो या समय बदलने के लिए तीन दबाएँ या बोलें।")
+        device = {"washer": "washing machine", "AC": "air conditioner"}.get(appliance, appliance)
+        prompt = (f"Your {device} service visit is tomorrow{', ' + en if en else ''}. "
+                  "Press or say 1 to confirm, 2 to cancel, or 3 to reschedule.")
     if lang == "hi":
         if stage == "confirmed":
             return "आपकी विज़िट की पुष्टि हो चुकी है।"

@@ -155,7 +155,7 @@ def start(visit_id: str, data: Data, voice_language: browser_voice.Language = No
     reply = {"calling": MENU, "confirm": ASK, "reschedule": ASK,
              "unavailable": "Press 2 to cancel or 3 to reschedule."}.get(v["stage"], "Visit confirmed.")
     if voice_language:
-        reply = browser_voice.greeting(v["stage"], reply, voice_language)
+        reply = browser_voice.greeting(v, reply, voice_language)
     return m.Start(visit_id=visit_id, stage=v["stage"], reply=reply,
                    demo_version=data[2] if voice_language else None)
 
