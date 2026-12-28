@@ -1,0 +1,13 @@
+[server]
+address = "127.0.0.1"
+enableXsrfProtection = true
+enableCORS = true
+
+[theme]
+base = "light"
+primaryColor = "#5046ce"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf0f8"
+textColor = "#15213c"
+borderColor = "#dfe4ef"
+baseRadius = "0.75rem"

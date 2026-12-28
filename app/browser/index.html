@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shramii Voice AI · Voice Studio</title>
+<link rel="stylesheet" href="/voice-assets/style.css">
+<script type="module" src="/voice-assets/voice.js"></script>
+</head>
+<body>
+<header><nav><strong><i class="mark" aria-hidden="true">≋</i> Shramii Voice AI</strong>
+<span class="crumb">Service desk</span><a href="http://127.0.0.1:8501" target="_blank" rel="noopener">Dashboard ↗</a></nav></header>
+<main>
+<div class="intro"><div><h1>Voice Studio</h1><p>Practice a hands-free repair booking. No telephone call is placed.</p></div>
+<span class="tag">Browser simulation</span></div>
+<div class="setup">
+<label>Appointment<select id="visit" disabled><option>Loading visits…</option></select></label>
+<label>Conversation language<select id="lang"><option value="en">English · India</option><option value="hi">हिन्दी · Hindi</option><option value="mixed">Hinglish · Hindi replies</option></select></label>
+</div>
+<div id="appointment" aria-live="polite">Loading appointment…</div>
+<div class="columns">
+<section class="console" aria-label="Call controls">
+<div class="stage" id="stage" data-mode="idle">
+<div class="row"><span>AI ASSISTANT</span><time id="duration">00:00</time></div>
+<div class="orb" aria-hidden="true"><div id="wave"></div></div>
+<h2 id="status" role="status">Ready to start</h2>
+<div id="hint">Allow microphone access when prompted.</div>
+</div>
+<div class="panel">
+<div class="controls"><button type="button" class="primary" id="start" disabled>Start Call</button>
+<button id="mute" aria-pressed="false" disabled>Mute</button>
+<button id="end" disabled>End Call</button></div>
+<div id="notice" role="alert" hidden></div>
+<details class="keypad"><summary>Virtual keypad</summary><small>Use while listening or muted</small>
+<div id="keys" role="group" aria-label="Keypad"></div></details>
+</div>
+</section>
+<section class="conversation">
+<div class="row"><h2>Live transcript</h2><small id="count">0 turns</small></div>
+<div id="feed" role="log" aria-label="Conversation transcript" tabindex="0"></div>
+<div class="summary">
+<div class="row"><h3 id="agent">Calling Agent</h3><span class="badge" id="booking">Reserved</span></div>
+<strong id="outcome"></strong><p id="reason"></p>
+<dl id="fields"></dl><details><summary>Structured JSON</summary><pre id="json">{}</pre></details>
+</div>
+</section></div>
+<footer>Fictional details only. Speech is sent to Groq, replies to Azure. Turns are saved in the demo databases and may be traced in LangSmith. <a href="http://127.0.0.1:8501" target="_blank" rel="noopener">Use manual simulators ↗</a></footer>
+</main></body></html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Shramii | Booking platform integration</title>
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#eef4f6;color:#142f42;font:10.5pt/1.36 "Segoe UI",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+main{width:210mm;min-height:296mm;background:white;padding:15mm 16mm 11mm;margin:auto}
+header,footer,.flow{display:flex;align-items:center;justify-content:space-between}
+header,footer{font:bold 9pt Arial;letter-spacing:1.2px;color:#4338b4}
+h1{font:700 26pt/1.16 "Segoe UI";letter-spacing:-1px;margin:8mm 0 2mm}
+p{margin:0 0 3mm}h2{font-size:13pt;margin:4mm 0 1.5mm;color:#4338b4}
+.flow{background:#16213e;color:white;font:bold 10pt "Segoe UI";padding:5mm;margin:6mm 0;text-align:center}
+.flow b{color:#69ddc3;font-size:15pt}
+section{display:grid;grid-template-columns:1fr 1fr;gap:0 8mm;border-top:1px solid #c9dada}
+aside{margin:4mm 0 6mm;padding:4mm 5mm;background:#e6f6f1;border-left:4px solid #007869}
+footer{padding-top:3mm;border-top:1px solid #c9dada}strong{font-weight:650}code{font-size:9.5pt}
+</style>
+<main>
+<header><span>SHRAMII &nbsp; / &nbsp; VOICE AI</span><span>INTEGRATION DESIGN &nbsp; 01 / 01</span></header>
+<h1>Connecting a booking platform</h1>
+<p>Proposed partner integration for next-day appliance repairs. The working demo uses local fictional bookings. Partner authentication and dispatch delivery are future work.</p>
+<div class="flow"><span>Booking<br>platform</span><b>→</b><span>Private<br>FastAPI</span><b>→</b><span>LangGraph<br>decision</span><b>→</b><span>SQL commit<br>and audit</span><b>→</b><span>Dispatch<br>or review</span></div>
+<section>
+<div><h2>01 &nbsp; Import and start</h2>
+<p>Map partner IDs, dates, skills, consent and capacity to local rows. Upsert by stable ID. Check opt-out before contact. Require authenticated, scoped partner access in production. The local API has no login.</p>
+<p><code>GET /visits</code> lists tomorrow’s visits.<br><code>POST /calls/{visit_id}/start</code> returns the menu without dialing.</p></div>
+<div><h2>02 &nbsp; Process a reply</h2>
+<p><code>POST /calls/{visit_id}/turns</code> accepts an event UUID, mode and text. Browser clients add expected stage and demo version. Return the next stage, reply and reason.</p>
+<p>Route menu choices directly. Use LangChain and Groq for details, FAQ and price retrieval for questions, and deterministic checks for scheduling.</p></div>
+</section>
+<section>
+<div><h2>03 &nbsp; Commit the schedule</h2>
+<p>PostgreSQL links customers, visits, technicians, waiting_list, schedule and call_responses. Lock the visit. Promote the first eligible waiting customer in the same transaction as the released slot.</p>
+<p>Enforce unique technician, date and slot. Roll back conflicts. Read <code>GET /schedule</code> for dispatch and send confirmed rows only.</p></div>
+<div><h2>04 &nbsp; Recover and escalate</h2>
+<p>Replay identical event IDs safely. Reject changed inputs. Retry pending MongoDB writes from SQL by event ID for transcripts, extracted JSON, decisions and handoffs.</p>
+<p>Escalate hazards and unsupported prices immediately. Repeated ambiguity or model errors trigger review. Show open cases via <code>GET /handoffs</code>.</p></div>
+</section>
+<section>
+<div><h2>05 &nbsp; Separate voice services</h2>
+<p>Browser audio uses Groq Whisper via <code>POST /speech/transcribe</code>. Azure replies use <code>POST /speech/synthesize</code>. Offer text or browser playback on failure. Limit LangSmith tracing to approved data.</p></div>
+<div><h2>06 &nbsp; Authenticate callbacks</h2>
+<p>Keep an isolated HTTPS gateway. Verify Twilio Gather signatures and call identity, or Exotel per-call status and WSS tokens. Reconcile uncertain provider state before any new attempt. Keep databases private.</p></div>
+</section>
+<aside><strong>Telephone delivery is disabled.</strong> Trial Gather callbacks lacked signatures. Exotel requires business eligibility. Neither interactive path has passed a live end-to-end test.</aside>
+<footer><span>HOME APPLIANCE REPAIR</span><span>LOCAL DEMO &nbsp; / &nbsp; PROPOSED PARTNER DESIGN</span></footer>
+</main></html>

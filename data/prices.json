@@ -1,0 +1,26 @@
+[
+  {
+    "id": "P1",
+    "en": "Inspection",
+    "hi": "जाँच",
+    "inr": 299
+  },
+  {
+    "id": "P2",
+    "en": "AC cleaning",
+    "hi": "एसी सफाई",
+    "inr": 599
+  },
+  {
+    "id": "P3",
+    "en": "Washer cleaning",
+    "hi": "वॉशिंग मशीन सफाई",
+    "inr": 449
+  },
+  {
+    "id": "P4",
+    "en": "Fridge cleaning",
+    "hi": "फ्रिज सफाई",
+    "inr": 399
+  }
+]

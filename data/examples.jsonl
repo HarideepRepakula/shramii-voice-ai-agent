@@ -1,0 +1,10 @@
+{"input":"Fridge is warm near Rose Park, 9 to 11","prior_choice":1,"output":{"intent":"confirm","issue":"Fridge is warm","landmark":"Rose Park","preferred_slot":"09:00-11:00","urgent":false,"unclear":false,"language":"en"}}
+{"input":"Washer leaks by Gate 2, 11 to 1","prior_choice":1,"output":{"intent":"confirm","issue":"Washer leaks","landmark":"Gate 2","preferred_slot":"11:00-13:00","urgent":false,"unclear":false,"language":"en"}}
+{"input":"AC is noisy, after lunch maybe","prior_choice":1,"output":{"intent":"confirm","issue":"AC is noisy","landmark":null,"preferred_slot":null,"urgent":false,"unclear":true,"language":"en"}}
+{"input":"Microwave smells like burning","prior_choice":1,"output":{"intent":"confirm","issue":"Microwave smells like burning","landmark":null,"preferred_slot":null,"urgent":true,"unclear":false,"language":"en"}}
+{"input":"Do not call me again","prior_choice":1,"output":{"intent":"opt_out","issue":null,"landmark":null,"preferred_slot":null,"urgent":false,"unclear":false,"language":"en"}}
+{"input":"फ्रिज ठंडा नहीं करता, मंदिर के पास, सुबह 9 से 11","prior_choice":1,"output":{"intent":"confirm","issue":"फ्रिज ठंडा नहीं करता","landmark":"मंदिर","preferred_slot":"09:00-11:00","urgent":false,"unclear":false,"language":"hi"}}
+{"input":"एसी से पानी टपकता है, स्कूल के पास, शाम 4 से 6","prior_choice":1,"output":{"intent":"confirm","issue":"एसी से पानी टपकता है","landmark":"स्कूल","preferred_slot":"16:00-18:00","urgent":false,"unclear":false,"language":"hi"}}
+{"input":"समय बदल दें, मशीन बंद है, पुल के पास, दोपहर 2 से 4","prior_choice":1,"output":{"intent":"reschedule","issue":"मशीन बंद है","landmark":"पुल","preferred_slot":"14:00-16:00","urgent":false,"unclear":false,"language":"hi"}}
+{"input":"मैं घर पर नहीं रहूँगा","prior_choice":1,"output":{"intent":"unavailable","issue":null,"landmark":null,"preferred_slot":null,"urgent":false,"unclear":false,"language":"hi"}}
+{"input":"बुकिंग रद्द करें","prior_choice":1,"output":{"intent":"cancel","issue":null,"landmark":null,"preferred_slot":null,"urgent":false,"unclear":false,"language":"hi"}}

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "F1",
+    "en": "What are your hours?",
+    "hi": "काम का समय क्या है?",
+    "answer_en": "9 am to 6 pm, lunch 1–2 pm",
+    "answer_hi": "सुबह 9 से शाम 6, विराम 1 से 2"
+  },
+  {
+    "id": "F2",
+    "en": "Can I change my visit?",
+    "hi": "समय कैसे बदलें?",
+    "answer_en": "Choose 3 to request another slot",
+    "answer_hi": "समय बदलने के लिए 3 चुनें"
+  },
+  {
+    "id": "F3",
+    "en": "Are parts included?",
+    "hi": "क्या पुर्जे शामिल हैं?",
+    "answer_en": "Parts are quoted separately after inspection",
+    "answer_hi": "जाँच के बाद पुर्जों का अलग दाम बताया जाएगा"
+  }
+]

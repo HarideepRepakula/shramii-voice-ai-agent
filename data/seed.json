@@ -1,0 +1,177 @@
+{
+  "technicians": [
+    {
+      "id": "T1",
+      "name": "Anil Mehta",
+      "skills": [
+        "fridge",
+        "washer",
+        "AC"
+      ],
+      "slots": [
+        "09:00-11:00",
+        "11:00-13:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ]
+    },
+    {
+      "id": "T2",
+      "name": "Priya Nair",
+      "skills": [
+        "washer",
+        "AC",
+        "microwave"
+      ],
+      "slots": [
+        "09:00-11:00",
+        "11:00-13:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ]
+    },
+    {
+      "id": "T3",
+      "name": "Farhan Ali",
+      "skills": [
+        "fridge",
+        "AC",
+        "microwave"
+      ],
+      "slots": [
+        "09:00-11:00",
+        "11:00-13:00",
+        "14:00-16:00",
+        "16:00-18:00"
+      ]
+    }
+  ],
+  "customers": [
+    {
+      "id": "C1",
+      "name": "Mira Rao",
+      "phone": "DEMO-101",
+      "address": "Flat 101, Lotus Court, Demo Nagar",
+      "appliance": "fridge",
+      "slot": "09:00-11:00",
+      "technician": "T1"
+    },
+    {
+      "id": "C2",
+      "name": "Kabir Sen",
+      "phone": "DEMO-102",
+      "address": "Flat 102, Maple Court, Demo Nagar",
+      "appliance": "washer",
+      "slot": "09:00-11:00",
+      "technician": "T2"
+    },
+    {
+      "id": "C3",
+      "name": "Asha Das",
+      "phone": "DEMO-103",
+      "address": "Flat 103, Jasmine Court, Demo Nagar",
+      "appliance": "AC",
+      "slot": "09:00-11:00",
+      "technician": "T3"
+    },
+    {
+      "id": "C4",
+      "name": "Nitin Roy",
+      "phone": "DEMO-104",
+      "address": "Flat 104, Lotus Court, Demo Nagar",
+      "appliance": "washer",
+      "slot": "11:00-13:00",
+      "technician": "T1"
+    },
+    {
+      "id": "C5",
+      "name": "Zoya Shah",
+      "phone": "DEMO-105",
+      "address": "Flat 105, Maple Court, Demo Nagar",
+      "appliance": "microwave",
+      "slot": "11:00-13:00",
+      "technician": "T2"
+    },
+    {
+      "id": "C6",
+      "name": "Veer Jain",
+      "phone": "DEMO-106",
+      "address": "Flat 106, Jasmine Court, Demo Nagar",
+      "appliance": "fridge",
+      "slot": "11:00-13:00",
+      "technician": "T3"
+    },
+    {
+      "id": "C7",
+      "name": "Ira Paul",
+      "phone": "DEMO-107",
+      "address": "Flat 107, Lotus Court, Demo Nagar",
+      "appliance": "AC",
+      "slot": "14:00-16:00",
+      "technician": "T1"
+    },
+    {
+      "id": "C8",
+      "name": "Dev Malik",
+      "phone": "DEMO-108",
+      "address": "Flat 108, Maple Court, Demo Nagar",
+      "appliance": "AC",
+      "slot": "14:00-16:00",
+      "technician": "T2"
+    },
+    {
+      "id": "C9",
+      "name": "Tara Bose",
+      "phone": "DEMO-109",
+      "address": "Flat 109, Jasmine Court, Demo Nagar",
+      "appliance": "microwave",
+      "slot": "14:00-16:00",
+      "technician": "T3"
+    },
+    {
+      "id": "C10",
+      "name": "Ravi Lal",
+      "phone": "DEMO-110",
+      "address": "Flat 110, Lotus Court, Demo Nagar",
+      "appliance": "fridge",
+      "slot": "16:00-18:00",
+      "technician": "T1"
+    },
+    {
+      "id": "C11",
+      "name": "Neha Gul",
+      "phone": "DEMO-111",
+      "address": "Flat 111, Maple Court, Demo Nagar",
+      "appliance": "fridge",
+      "slot": "09:00-11:00",
+      "technician": null
+    },
+    {
+      "id": "C12",
+      "name": "Aman Pal",
+      "phone": "DEMO-112",
+      "address": "Flat 112, Jasmine Court, Demo Nagar",
+      "appliance": "washer",
+      "slot": "11:00-13:00",
+      "technician": null
+    },
+    {
+      "id": "C13",
+      "name": "Rina Dev",
+      "phone": "DEMO-113",
+      "address": "Flat 113, Lotus Court, Demo Nagar",
+      "appliance": "AC",
+      "slot": "14:00-16:00",
+      "technician": null
+    },
+    {
+      "id": "C14",
+      "name": "Arun Kumar",
+      "phone": "DEMO-114",
+      "address": "Flat 114, Maple Court, Demo Nagar",
+      "appliance": "microwave",
+      "slot": "16:00-18:00",
+      "technician": null
+    }
+  ]
+}

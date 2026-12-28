@@ -1,0 +1,1 @@
+"""Shramii app package."""

@@ -1,0 +1,37 @@
+{
+  "timestamp": "2026-12-28T22:26:32.978011+05:30",
+  "time": "90.977",
+  "tests": "235",
+  "failures": "0",
+  "errors": "0",
+  "skipped": "0",
+  "passed": 235,
+  "opt_ins": [
+    "RUN_LIVE_GROQ",
+    "RUN_SUBMISSION_TRACES"
+  ],
+  "passed_by_module": {
+    "tests.test_api": 13,
+    "tests.test_bilingual_turns": 39,
+    "tests.test_browser_voice": 17,
+    "tests.test_cases": 17,
+    "tests.test_details": 15,
+    "tests.test_exotel_standard_dry_run": 1,
+    "tests.test_phase2": 10,
+    "tests.test_phone": 14,
+    "tests.test_rag": 17,
+    "tests.test_schedule": 8,
+    "tests.test_security": 13,
+    "tests.test_setup": 5,
+    "tests.test_speech": 9,
+    "tests.test_system_verification": 11,
+    "tests.test_traces": 1,
+    "tests.test_twilio": 8,
+    "tests.test_twilio_diagnostic": 11,
+    "tests.test_twilio_voice": 26
+  },
+  "mandatory_checks": {
+    "test_mandatory": 8,
+    "test_mandatory_api": 8
+  }
+}

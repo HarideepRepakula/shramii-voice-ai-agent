@@ -1,0 +1,24 @@
+[
+  {
+    "id": "ee1f9ca5-0ad2-4314-a673-ec62cb6eba60",
+    "name": "Shramii visit confirmation",
+    "start": "2026-12-26T18:27:14.432201+00:00",
+    "end": "2026-12-26T18:27:17.449265+00:00",
+    "status": "success",
+    "child_count": 26,
+    "llm_runs": 2,
+    "action": "confirmed",
+    "error": null
+  },
+  {
+    "id": "56f32854-4b14-4ec0-b7e6-ed6c05b85bf6",
+    "name": "Shramii unknown booking",
+    "start": "2026-12-26T18:27:14.273206+00:00",
+    "end": "2026-12-26T18:27:14.432201+00:00",
+    "status": "error",
+    "child_count": 0,
+    "llm_runs": 0,
+    "action": null,
+    "error": "ValueError: Unknown visit"
+  }
+]

@@ -1,0 +1,19 @@
+# Three-minute recording script
+
+Use a clean fictional recording workspace, or verify that C4, C5 and C6 are still open and C12 is waiting. Those conditions held in the preserved dashboard at audit time. The steps below change bookings when performed. Do not reset the shared dataset. Prepare the dashboard, Voice Studio, [SQL and MongoDB evidence](database.md), private [trace pair](results.md#genuine-langsmith-evidence) and test report in tabs. Hide credentials, account menus and notifications. Use a stopwatch and finish each segment at the indicated boundary. Allow the quiet intervals for UI responses.
+
+|Time|Screen and action|Exact narration and input|
+|---|---|---|
+|0:00–0:20|Overview, show tomorrow’s workload.|“Shramii Voice AI helps a repair dispatcher avoid wasted trips. The starting scenario has ten visits, three technicians and four waiting customers. I’ll show a confirmation, a released slot and a safety escalation using fictional records.”|
+|0:20–0:40|Scroll to System architecture. Point to the three branches.|“LangGraph routes one reply at a time. The Calling Agent handles the menu. The Detail Collection Agent uses LangChain to validate structured facts. The Decision Agent checks the real schedule. A price question follows the knowledge branch.”|
+|0:40–1:25|Voice Studio → Nitin Roy, C4, English. Start Call. Wait for Listening, press 1, wait again, speak. Show extracted fields and final reason.|“This browser simulation uses Whisper and Azure Speech. No phone number is dialed.” Customer says “My washing machine is leaking near Rose Park. Please come between eleven AM and one PM.” After confirmed status appears say “Nitin’s problem, landmark and window are visible. The reservation is confirmed for eleven to one.”|
+|1:25–1:55|Call Simulator → Offline mock → Zoya Shah, C5. Press 2. Open Waiting List, then Technician Schedule. Expect C12 on T2 at 11:00–13:00.|“Zoya has cancelled. Priya is also trained for washing machines. Aman Pal was waiting for this exact window, so the system promoted him. The release and reassignment share a transaction. A unique database constraint protects the technician’s slot.”|
+|1:55–2:15|Call Simulator → Veer Jain, C6, Offline mock. Enter “Inspection fee?” Then enter “There is a burning smell.” Open Human Handoffs.|“The inspection fee is 299 rupees from record P1. A burning smell takes priority over ordinary booking. The safety flag now appears in the human review queue.”|
+|2:15–2:40|Show SQL table constraints and the ordered schedule. Show the saved MongoDB document and handoff query. Switch to authorized LangSmith traces or the sanitized metadata.|“PostgreSQL owns reservations. MongoDB keeps transcript, structured details and review history linked by event ID. This query finds escalations. The first LangSmith trace confirms a visit. The second rejects an unknown appointment before changing the schedule.”|
+|2:40–3:00|Show [final report](results.md) and finish on Overview.|“All eight mandatory cases passed through both the graph and the API. The final run passed 235 Python tests. Browser calls are simulations. Live interactive telephony remains disabled. The result is a schedule the dispatcher can inspect and decisions they can explain.”|
+
+## Offline alternative for 0:40–1:25
+
+Choose **Call Simulator → Offline mock → Nitin Roy**. Press 1, then enter `washer leaks | Rose Park | 11:00-13:00`. Open Extracted JSON and the reason. Say “I’m using the deterministic text simulator. These three fields stand in for a model response. The same graph, scheduling checks and databases still run.” Resume at 1:25. If a live turn was interrupted, check its saved status before attempting the fallback. Never narrate a result that did not appear. A new take may require a fresh isolated recording workspace.
+
+The seven segments total 180 seconds. This script is preparation only. The owner must record and supply the video.

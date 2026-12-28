@@ -1,0 +1,36 @@
+{
+  "transcripts": {
+    "event_id": "example-1",
+    "visit_id": "2026-12-29-C1",
+    "reply": "I'm escalating this urgently. A human will review your case.",
+    "text": "There is a burning smell"
+  },
+  "extracted_json": {
+    "event_id": "example-1",
+    "visit_id": "2026-12-29-C1",
+    "details": {
+      "intent": "unknown",
+      "issue": "There is a burning smell",
+      "landmark": null,
+      "preferred_slot": null,
+      "urgent": true,
+      "unclear": false,
+      "language": "en"
+    }
+  },
+  "decision_logs": {
+    "event_id": "example-1",
+    "visit_id": "2026-12-29-C1",
+    "action": "urgent",
+    "promotion": null,
+    "reason": "Possible appliance hazard",
+    "source_id": null,
+    "stage": "handoff"
+  },
+  "human_handoffs": {
+    "event_id": "example-1",
+    "visit_id": "2026-12-29-C1",
+    "action": "urgent",
+    "reason": "Possible appliance hazard"
+  }
+}
